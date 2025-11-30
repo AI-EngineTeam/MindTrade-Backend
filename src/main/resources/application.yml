@@ -1,0 +1,46 @@
+allowed-origin: "*"
+
+server:
+  port: 8080
+
+database: "mindtrade"
+baseDir: "../files"
+streamEndpoint: "http://www.mindtrade.og/api/stream"
+
+jwt:
+  expiration: 24 #Hours
+  secret: "3778217A25432A462D4A614E645267556B58703273357638792F423F4428472B4B6250655368566D597133743677397A244326462948404D635166546A576E5A"
+
+spring:
+  datasource:
+#    url: "jdbc:mysql://109.123.234.164:3306/${database}?autoReconnect=true&failOverReadOnly=false&useSSL=false"
+#    username: "appusr"
+#    password: "znY0@P2S4d8k"
+    url: "jdbc:mysql://192.168.1.252:3306/${database}?autoReconnect=true&failOverReadOnly=false&useSSL=false"
+    username: "sohel"
+    password: "Remi@123"
+    tomcat:
+      max-active: 50
+    hikari:
+      connection-timeout: 2000000
+      maximum-pool-size: 25
+  jpa:
+    hibernate:
+      ddl-auto: none
+  servlet:
+    multipart:
+      maxFileSize: "1024MB"
+      maxRequestSize: "1024MB"
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "mindtrade.org@gmail.com"
+    password: "tlcocgrnokyjovar"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+      protocol: smtp
+      test-connection: false
